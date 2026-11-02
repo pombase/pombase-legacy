@@ -1329,7 +1329,7 @@ check_chado:
       expected: 0
       query: |
          SELECT count(fc.feature_cvterm_id), f.uniquename as systematic_id, gene.name as gene_name, cvterm_name, evprop.value as evidence, pub.uniquename as pmid, withp.value as with_prop,
-                  array_to_string(array(select value from pubprop where pubprop.pub_id = pub.pub_id and pubprop.type_id in (select cvterm_id from cvterm where name = 'canto_session') ORDER BY value), ',') as session
+                  array_to_string(array(select value from feature_cvtermprop p where p.feature_cvterm_id = fc.feature_cvterm_id and p.type_id in (select cvterm_id from cvterm where name = 'canto_session') ORDER BY value), ',') as session
            FROM feature f
            JOIN feature_relationship rel ON rel.subject_id = f.feature_id
            JOIN feature gene on rel.object_id = gene.feature_id
