@@ -926,6 +926,12 @@ $POMBASE_CHADO/script/pombase-process.pl ./load-pombase-chado.yaml go-filter "$H
 echo done filtering - `date`
 
 echo
+echo filter redundant genetic interactions - `date`
+$POMBASE_CHADO/script/pombase-process.pl ./load-pombase-chado.yaml remove-duplicate-interactions "$HOST" $DB $USER $PASSWORD
+echo done filtering - `date`
+
+
+echo
 echo filtering protein binding annotations where there is a physical interaction
 $POMBASE_CHADO/script/pombase-process.pl ./load-pombase-chado.yaml filter-binding-annotations "$HOST" $DB $USER $PASSWORD
 
