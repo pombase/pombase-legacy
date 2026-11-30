@@ -35,6 +35,7 @@ POMBE_EMBL=$SOURCES/pombe-embl
 POMBASE_WEBSITE=$HOME/git/pombase-website
 
 POMBASE_WEB_CONFIG=$HOME/git/pombase-config/website/pombase_v2_config.json
+BUILD_CONFIG=$HOME/git/pombase-config/website/build_config.json
 
 POMBASE_CHADO=$HOME/git/pombase-chado
 POMBASE_LEGACY=$HOME/git/pombase-legacy
@@ -1380,6 +1381,7 @@ done)
 
 echo creating files for the website:
 RUST_BACKTRACE=full $POMCUR/bin/pombase-chado-json -c $POMBASE_WEB_CONFIG \
+   --build-config-file $BUILD_CONFIG \                    
    --doc-config-file ~/git/pombase-website/src/app/config/doc-config.json \
    -p "postgres://kmr44:kmr44@localhost/$DB" \
    -d $CURRENT_BUILD_DIR/ --go-eco-mapping=$SOURCES/gaf-eco-mapping.txt \
