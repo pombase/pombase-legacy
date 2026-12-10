@@ -762,6 +762,12 @@ evidence_types:
     go_name: inferred from high throughput mutant phenotype
   'ECO:0000201':
     name: sequence orthology evidence
+  'ECO:0000252':
+    name: similarity evidence used in manual assertion
+    go_name: Inferred from Sequence or Structural Similarity
+  'ECO:0006406':
+    name: experimentally evolved mutant phenotypic evidence used in manual assertion
+    go_name: Inferred from Mutant Phenotype
 
 suppressible_evidence_codes:
 
