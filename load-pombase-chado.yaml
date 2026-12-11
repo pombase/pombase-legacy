@@ -703,7 +703,7 @@ evidence_types:
     go_name: Inferred by Curator
   'ECO:0000269':
     name: experimental evidence used in manual assertion
-    go_name: Experimental
+    go_name: Inferred from Experiment
   'ECO:0000318':
     name: biological aspect of ancestor evidence used in manual assertion
     go_name: Inferred from Biological aspect of Ancestor
@@ -743,23 +743,23 @@ evidence_types:
     name: mutant phenotype evidence
   'ECO:0007005':
     name: high throughput direct assay evidence used in manual assertion
-    go_name: inferred from high throughput direct assay
+    go_name: Inferred from high throughput direct assay
   'ECO:0000275':
     name: expression microarray evidence used in manual assertion
   'ECO:0000353':
     name: physical interaction evidence used in manual assertion
-    go_name: inferred from physical interaction
+    go_name: Inferred from Physical Interaction
   'ECO:0000316':
     name: genetic interaction evidence used in manual assertion
-    go_name: inferred from genetic interaction
+    go_name: Inferred from Genetic Interaction
   'ECO:0000312':
     name: imported information used in manual assertion
   'ECO:0000270':
     name: expression pattern evidence used in manual assertion
-    go_name: inferred from expression pattern
+    go_name: Inferred from Expression Pattern
   'ECO:0007001':
     name: high throughput mutant phenotypic evidence used in manual assertion
-    go_name: inferred from high throughput mutant phenotype
+    go_name: Inferred from high throughput mutant phenotype
   'ECO:0000201':
     name: sequence orthology evidence
   'ECO:0000252':
