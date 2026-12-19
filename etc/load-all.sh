@@ -312,6 +312,8 @@ echo Load legacy GO annotations
 $POMBASE_CHADO/script/pombase-import.pl $POMBASE_LEGACY/load-pombase-chado.yaml gaf \
     --taxon-filter=4896 --ignore-synonyms \
     --load-qualifiers=all --load-column-17 \
+    --term-id-filter-filename=$SOURCES/pombe-embl/goa-load-fixes/filtered_GO_IDs \
+    --with-filter-filename=$SOURCES/pombe-embl/goa-load-fixes/filtered_mappings \
     --assigned-by-filter=PomBase --verbose-assigned-by-filter \
     "$HOST" $DB $USER $PASSWORD < $SOURCES/pombe-embl/supporting_files/legacy_go_annotations_from_contigs.gaf.tsv \
     > $log_file.legacy_go_from_contigs 2>&1
