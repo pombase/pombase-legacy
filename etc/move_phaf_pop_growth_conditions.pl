@@ -69,17 +69,20 @@ LINE: while (defined (my $line = <>)) {
     next LINE;
   }
 
+  $conditions =~ s/^\s+//;
+  $conditions =~ s/\s+$//;
+
   my $parent_id = $parent_map{$fypo_id};
 
   if (defined $parent_id) {
     my $parent_name = $name_map{$parent_id};
 
     my @current_conditions =
-      grep {
+      map {
         s/\(.*\)//;
+        $_;
       }
       split /,/, $conditions;
-
 
     my $name = $name_map{$fypo_id} // die;
 
@@ -92,7 +95,11 @@ LINE: while (defined (my $line = <>)) {
       } else {
 #        warn qq|adding "$name_cond_part" to "$name", changed name to "$parent_name"\n|;
 
-        $conditions = $conditions .= ",$name_cond_id";
+        if (length $conditions > 0) {
+          $conditions = $conditions .= ",$name_cond_id";
+        } else {
+          $conditions = $name_cond_id;
+        }
       }
 
       $fypo_id = $parent_id;
@@ -118,5 +125,5 @@ LINE: while (defined (my $line = <>)) {
   print $line;
 }
 
-print "updated: $update_count\n";
+warn "updated: $update_count\n";
 
