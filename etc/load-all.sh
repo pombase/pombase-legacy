@@ -113,11 +113,13 @@ then
              $POMBE_EMBL/supporting_files/go-cam-date-vs-model-count.svg
 fi
 
+echo get overlapping nodes table
 (cd $POMBE_EMBL
  $POMCUR/bin/pombase-gocam-tool overlapping-nodes supporting_files/gocam-py-noctua-models/*.yaml |
      (sed -u 1q; sort) > supporting_files/nightly_load_results/overlapping_nodes.tsv) \
   > $LOG_DIR/$log_file.gocam-write-overlapping-nodes 2>&1
 
+echo write annotation from GO-CAMs
 (cd $POMBE_EMBL
  $POMCUR/bin/pombase-gocam-tool write-annotation --db-name PomBase \
      --config-file-name $LOAD_CONFIG \
@@ -125,6 +127,7 @@ fi
      sort > supporting_files/annotations-from-gocams.gaf.tsv) \
   > $LOG_DIR/$log_file.gocam-write-gaf-file 2>&1
 
+echo add GO-CAM files to SVN
 (cd $POMBE_EMBL
  svn status |
      perl -ne 'print "$1\n" if m:^!\s+(supporting_files/noctua-go-cam-models/.*\.json$|supporting_files/gocam-py-noctua-models/.*\.yaml$):' |
