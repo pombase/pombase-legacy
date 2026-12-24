@@ -93,6 +93,7 @@ docker service update --replicas 0 pombase-dev
      $POMBE_EMBL/supporting_files/noctua-go-cam-models \
      $POMBE_EMBL/supporting_files/gocam-py-noctua-models)
 
+echo get raw GO-CAM stats for graphs
 $POMBASE_LEGACY/etc/make-go-cam-counts.pl \
      $POMBE_EMBL/supporting_files/go-cam-date-vs-gene-count.csv \
      $POMBE_EMBL/supporting_files/go-cam-date-vs-model-count.csv
@@ -101,6 +102,7 @@ day_of_month=`date '+%d'`
 
 if [ $day_of_month = '01' -o $day_of_month = '02' -o $day_of_month = '03' ]
 then
+ echo making GO-CAM plots
  uv run $POMBASE_CHADO/etc/pandas-plot-date-counts.py \
        gene "Total number of genes in GO-CAM pathways" \
             $POMBE_EMBL/supporting_files/go-cam-date-vs-gene-count.csv \
