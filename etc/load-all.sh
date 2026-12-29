@@ -1163,6 +1163,8 @@ $POMBASE_CHADO/script/pombase-export.pl $LOAD_CONFIG ontology \
 
 (cd $SOURCES/pombase; ln -sf $POMBASE_TERMS_OBO pombase_terms-latest.obo)
 
+echo $DB > $CURRENT_BUILD_DIR/version.txt
+
 cp $LOG_DIR/$log_file.* $CURRENT_BUILD_DIR/logs/
 
 (cd $POMBE_EMBL
