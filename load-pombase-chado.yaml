@@ -1104,11 +1104,11 @@ check_chado:
            AND (
               t.cvterm_id IN
                 (SELECT cvterm_id FROM pombase_extension_rels_and_values
-                  WHERE rel_name = 'assayed_using' GROUP BY cvterm_id, rel_name HAVING COUNT(value) = 1)
+                  WHERE rel_name = 'assayed_using' GROUP BY cvterm_id, rel_name HAVING COUNT(value) <> 2)
             OR
               t.cvterm_id IN
                 (SELECT cvterm_id FROM pombase_extension_rels_and_values
-                  WHERE rel_name = 'assayed_protein' GROUP BY cvterm_id, rel_name HAVING COUNT(value) = 1)
+                  WHERE rel_name = 'assayed_protein' GROUP BY cvterm_id, rel_name HAVING COUNT(value) <> 2)
               )
 
     - name: no_duplicate_orthologs
