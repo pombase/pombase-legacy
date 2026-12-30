@@ -298,7 +298,7 @@ ALLELE_SUMMARIES=$POMBE_EMBL/supporting_files/nightly_load_results/allele_summar
 
 
 echo load RNAcentral pombe identifiers
-curl --retry 10 --user-agent "$USER_AGENT_FOR_EBI" -s -o $SOURCES/rnacentral_pombe_identifiers.tsv -z $SOURCES/rnacentral_pombe_identifiers.tsv https://ftp.ebi.ac.uk/pub/databases/RNAcentral/current_release/id_mapping/database_mappings/pombase.tsv ||
+curl --retry 10 --retry-all-errors --user-agent "$USER_AGENT_FOR_EBI" -s -o $SOURCES/rnacentral_pombe_identifiers.tsv -z $SOURCES/rnacentral_pombe_identifiers.tsv https://ftp.ebi.ac.uk/pub/databases/RNAcentral/current_release/id_mapping/database_mappings/pombase.tsv ||
   echo failed to download new RNAcentral identifier file, continuing with previous version
 
 $POMBASE_CHADO/script/pombase-import.pl $POMBASE_LEGACY/load-pombase-chado.yaml generic-property \
@@ -507,7 +507,7 @@ echo Updating $SOURCES/pombase-prediction.gaf
 POMBASE_PREDICTION_URL=https://snapshot.geneontology.org/products/upstream_and_raw_data/pombase-prediction.gaf
 
 
-curl --retry 10 -s $POMBASE_PREDICTION_URL | perl -ne 'print unless /\tC\t/' > $SOURCES/pombase-prediction.gaf.new || echo failed to download pombase-prediction.gaf
+curl --retry 5 -s $POMBASE_PREDICTION_URL | perl -ne 'print unless /\tC\t/' > $SOURCES/pombase-prediction.gaf.new || echo failed to download pombase-prediction.gaf
 
 if [ -s $SOURCES/pombase-prediction.gaf.new ]
 then
@@ -539,7 +539,7 @@ GOA_POMBE_AND_JAPONICUS_FILENAME="gene_association.goa_uniprot.pombe+japonicus.g
 GOA_POMBE_AND_JAPONICUS="$SOURCES/$GOA_POMBE_AND_JAPONICUS_FILENAME"
 
 echo checking for new GOA GAF file
-curl --retry 10 --user-agent "$USER_AGENT_FOR_EBI" -o $CURRENT_GOA_GAF.downloaded -z $CURRENT_GOA_GAF $GOA_GAF_URL ||
+curl --retry 10 --retry-all-errors --user-agent "$USER_AGENT_FOR_EBI" -o $CURRENT_GOA_GAF.downloaded -z $CURRENT_GOA_GAF $GOA_GAF_URL ||
   echo failed to download new $CURRENT_GOA_GAF, continuing with previous version
 
 if [ -f $CURRENT_GOA_GAF.downloaded ]
@@ -552,7 +552,7 @@ then
   echo processing new GOA file: $GOA_GAF_FILENAME
   gzip -d < $CURRENT_GOA_GAF | perl -ne 'print if /\ttaxon:(4896|284812|4897|402676|7227)\t/' | gzip -9v > $GOA_POMBE_AND_JAPONICUS
 
-  curl --retry 10 -s $GOA_VERSIONS_URL | perl -ne 'print "$1 $2" if /uniprot\s+(\S+)\s+(\S+)/' > $GOA_POMBE_AND_JAPONICUS.uniprot_version
+  curl --retry 10 --retry-all-errors -s $GOA_VERSIONS_URL | perl -ne 'print "$1 $2" if /uniprot\s+(\S+)\s+(\S+)/' > $GOA_POMBE_AND_JAPONICUS.uniprot_version
 
   perl -e '$line = <>; die "no UniProt GOA version\n" unless $line =~ /^\d+/' < $GOA_POMBE_AND_JAPONICUS.uniprot_version
 fi
@@ -619,7 +619,7 @@ $POMBASE_CHADO/script/pombase-import.pl $POMBASE_LEGACY/load-pombase-chado.yaml 
 COMPLEX_PORTAL_DATA_FILE=$SOURCES/complex_portal_pombe_data.tsv
 
 echo update Complex Portal data file
-curl --retry 10 -o $COMPLEX_PORTAL_DATA_FILE -z $COMPLEX_PORTAL_DATA_FILE \
+curl --retry 10 --retry-all-errors -o $COMPLEX_PORTAL_DATA_FILE -z $COMPLEX_PORTAL_DATA_FILE \
    https://ftp.ebi.ac.uk/pub/databases/intact/complex/current/complextab/284812.tsv
 
 echo load pombephosphoproteomics.unige.ch data
@@ -682,7 +682,7 @@ $POMBASE_CHADO/script/pombase-import.pl $POMBASE_LEGACY/load-pombase-chado.yaml 
 
 
 echo update RNAcentral data file
-curl --retry 10 --user-agent "$USER_AGENT_FOR_EBI" -s -o $SOURCES/rfam_annotations.tsv.gz -z $SOURCES/rfam_annotations.tsv.gz https://ftp.ebi.ac.uk/pub/databases/RNAcentral/current_release/rfam/rfam_annotations.tsv.gz ||
+curl --retry 10 --retry-all-errors --user-agent "$USER_AGENT_FOR_EBI" -s -o $SOURCES/rfam_annotations.tsv.gz -z $SOURCES/rfam_annotations.tsv.gz https://ftp.ebi.ac.uk/pub/databases/RNAcentral/current_release/rfam/rfam_annotations.tsv.gz ||
   echo failed to download new RNAcentral annotations file, continuing with previous version
 
 echo re-create RNAcentral JSON import file
@@ -1579,8 +1579,8 @@ then
   perl -pne 's/^PMID://' < $CURRENT_BUILD_DIR/publications_with_annotations.txt > /tmp/holdings.uid
   gzip -9 < /tmp/holdings.uid > /tmp/holdings.uid.gz
 
-  curl --retry 10 -T /tmp/holdings.uid ftp://pombase:$PUBMED_PASSWORD@ftp-private.ncbi.nlm.nih.gov/holdings/holdings.uid
-  curl --retry 10 -T /tmp/holdings.uid.gz ftp://elinks:$EPMC_PASSWORD@labslink.ebi.ac.uk/$EPMC_DIRECTORY/holdings.uid.gz
+  curl --retry 4 -T /tmp/holdings.uid ftp://pombase:$PUBMED_PASSWORD@ftp-private.ncbi.nlm.nih.gov/holdings/holdings.uid
+  curl --retry 4 -T /tmp/holdings.uid.gz ftp://elinks:$EPMC_PASSWORD@labslink.ebi.ac.uk/$EPMC_DIRECTORY/holdings.uid.gz
 fi
 
 echo "$DB" > $SOURCES/current_pombase_database.txt
